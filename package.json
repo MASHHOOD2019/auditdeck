@@ -1,0 +1,1 @@
+{"dependencies":{"axe-core":"^4.10.2","express":"^4.21.2","playwright-core":"^1.49.1"},"description":"AuditDeck — real website audit engine (Playwright + axe-core)","engines":{"node":">=20"},"name":"auditdeck","private":true,"scripts":{"dev":"node --watch server/index.js","start":"node server/index.js"},"type":"module","version":"1.0.0"}

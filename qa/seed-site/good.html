@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A clean, accessible seeded page for AuditDeck QA: correct meta, alt text, contrast, responsive layout and consistent pricing.">
+  <title>Good Page — Seeded AuditDeck QA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1a1a1a; background: #ffffff; }
+    main { padding: 24px; max-width: 800px; margin: 0 auto; }
+    a { color: #0645ad; }
+    img { max-width: 100%; height: auto; }
+    .box { width: 100%; max-width: 600px; background: #eef6ee; padding: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Good page</h1>
+    <p>This page is the control. It should produce no seeded-fault findings:</p>
+    <ul>
+      <li>Meta description present.</li>
+      <li>Every image has alt text.</li>
+      <li>Text contrast is dark on white (well above 4.5:1).</li>
+      <li>Layout is responsive — no fixed-width overflow on mobile.</li>
+      <li>Claims are consistent: Pro $99 and Delivery $6.95, same as pricing.</li>
+      <li>No console errors, no thrown errors, no broken links.</li>
+    </ul>
+    <p>Pro $99</p>
+    <p>Delivery $6.95</p>
+    <img src="/product-red.svg" alt="Red seeded product box" width="160" height="120">
+    <div class="box">Responsive box: width 100%, max-width 600px. Fits a 390px phone.</div>
+    <p><a href="/">Home</a> · <a href="/pricing.html">Pricing</a></p>
+  </main>
+</body>
+</html>

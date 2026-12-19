@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- QA SEEDED FAULT: deliberately NO meta description tag on this page. -->
+  <title>Seeded Faulty Shop — AuditDeck QA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1a1a1a; background: #ffffff; }
+    header, main, footer { padding: 24px; max-width: 960px; margin: 0 auto; }
+    nav a { margin-right: 16px; color: #0645ad; }
+    .hero { padding: 32px 0; }
+    .hero h1 { font-size: 40px; margin: 0 0 12px; }
+    /* QA SEEDED FAULT: low contrast — #bdbdbd on #ffffff is about 1.9:1 (needs 4.5:1). */
+    .low-contrast { color: #bdbdbd; background: #ffffff; font-size: 16px; }
+    /* QA SEEDED FAULT: fixed 600px width overflows a 390px mobile viewport. */
+    .mobile-overflow-600 { width: 600px; min-width: 600px; background: #ffe08a; padding: 16px; }
+    .pricing { border: 1px solid #cccccc; padding: 20px; margin: 24px 0; }
+    img.product { width: 160px; height: 120px; display: inline-block; margin: 8px; background: #eeeeee; }
+  </style>
+  <!-- QA SEEDED FAULT (optional/slow): /slow.js is delayed ~1500ms by serve-seed.mjs. -->
+  <script src="/slow.js" defer></script>
+</head>
+<body>
+  <header>
+    <strong>Seeded Faulty Shop</strong>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/pricing.html">Pricing</a>
+      <a href="/good.html">Good page</a>
+      <!-- QA SEEDED FAULT: broken link, target does not exist, server returns HTTP 404. -->
+      <a href="/definitely-missing-page-404.html">Broken link (seeded 404)</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Seeded Faulty Shop</h1>
+      <!-- QA SEEDED FAULT: claims mismatch, part 1. Contradicted by pricing below. -->
+      <p>Free delivery on all orders</p>
+      <p>Free to start</p>
+      <p><a href="/pricing.html">See pricing</a></p>
+    </section>
+
+    <section aria-label="Products">
+      <h2>Products</h2>
+      <!-- QA SEEDED FAULT: images with NO alt attribute at all (3 of them). -->
+      <img class="product" src="/product-red.svg">
+      <img class="product" src="/product-blue.svg">
+      <img class="product" src="/product-green.svg">
+      <!-- Control: this one HAS alt text and must not be flagged for missing alt. -->
+      <img class="product" src="/product-red.svg" alt="Red seeded product box">
+      <!-- QA SEEDED FAULT (optional/slow): delayed image, ~1500ms via serve-seed.mjs. -->
+      <img class="product" src="/slow.svg" alt="Slow-loading seeded product image">
+    </section>
+
+    <p class="low-contrast">
+      Low contrast seeded text: this paragraph is light grey on white and should be
+      flagged by an accessibility / contrast check.
+    </p>
+
+    <div class="mobile-overflow-600">
+      Seeded mobile overflow: this box is fixed at 600px wide, so it overflows a
+      390px phone viewport and causes horizontal scrolling.
+    </div>
+
+    <section class="pricing" id="pricing">
+      <h2>Pricing</h2>
+      <!-- QA SEEDED FAULT: claims mismatch, part 2. Contradicts the hero above. -->
+      <p>Pro $99</p>
+      <p>Delivery $6.95</p>
+      <p>Full details on the <a href="/pricing.html">pricing page</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Seeded test site for AuditDeck QA. Every fault on this page is deliberate.</p>
+  </footer>
+
+  <script>
+    // QA SEEDED FAULTS: a console.error AND a thrown (uncaught) error.
+    console.error('QA seeded console error: checkout widget failed to initialise');
+    setTimeout(function () {
+      throw new Error('QA seeded thrown error: pricing widget crashed');
+    }, 100);
+  </script>
+</body>
+</html>
