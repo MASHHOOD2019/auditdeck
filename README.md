@@ -15,6 +15,19 @@ LinkedIn: [mashhood-ali-514862296](https://www.linkedin.com/in/mashhood-ali-5148
 > quick start below; a `Dockerfile` and `render.yaml` are included for
 > container hosting.
 
+
+## Screenshots
+
+| Landing | Dashboard |
+|---|---|
+| ![Landing](docs/screenshots/landing-desktop.png) | ![Dashboard](docs/screenshots/dashboard-desktop.png) |
+| Findings | Screenshots compare |
+| ![Findings](docs/screenshots/findings-desktop.png) | ![Screenshots](docs/screenshots/screenshots-desktop.png) |
+| Performance | Accessibility |
+| ![Performance](docs/screenshots/performance-desktop.png) | ![Accessibility](docs/screenshots/accessibility-desktop.png) |
+| Claims mismatch | Settings — Appearance accent picker |
+| ![Claims](docs/screenshots/claims-desktop.png) | ![Settings](docs/screenshots/settings-desktop.png) |
+
 ## What it checks
 
 Every finding is measured in a real Chromium session (desktop 1440×900 and
