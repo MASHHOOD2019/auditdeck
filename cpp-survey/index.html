@@ -2,109 +2,173 @@
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>C++ Survey Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body{background:linear-gradient(180deg,#a8d8f5 0,#eaf6ff 300px,#fff 520px);min-height:100vh;color:#3d4a5c;overflow-x:hidden}
-.wrap{max-width:520px;margin:0 auto;padding:18px 20px 0;text-align:center;position:relative;z-index:2}
-.credit{font-size:13px;color:#5a6e87;letter-spacing:.5px}
-.pill{display:inline-block;background:rgba(255,255,255,.75);border-radius:999px;padding:7px 18px;font-size:12px;letter-spacing:2px;color:#5a6e87;margin:14px 0 6px}
-h1{font-size:72px;color:#555a66;font-weight:800;line-height:1}
-.sub{letter-spacing:4px;color:#8a97a8;font-size:14px;margin:14px 0}
-.title{font-size:19px;line-height:1.5;color:#54657c}
-.part{color:#7c8ca3;margin:14px 0 22px;line-height:1.6}
-.btn{display:block;width:100%;background:linear-gradient(90deg,#2563eb,#5aa7f5);color:#fff;border:0;border-radius:999px;padding:19px;font-size:21px;cursor:pointer;box-shadow:0 12px 30px rgba(37,99,235,.3);transition:transform .15s}
+*{box-sizing:border-box;margin:0;font-family:"Patrick Hand",ui-rounded,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:linear-gradient(180deg,#a9d9f6 0,#dff1fd 280px,#fff 540px);min-height:100vh;color:#46566b;overflow-x:hidden}
+.wrap{max-width:520px;margin:0 auto;padding:16px 22px 0;text-align:center;position:relative;z-index:2}
+.credit{font-size:15px;color:#5f7a99;font-weight:600}
+.pill{display:inline-block;background:rgba(255,255,255,.8);border-radius:999px;padding:8px 22px;font-size:14px;letter-spacing:3px;color:#5f7a99;margin:16px 0 4px;font-weight:600}
+h1{font-size:84px;color:#5b5f6b;font-weight:800;line-height:1.05;letter-spacing:1px}
+.sub{letter-spacing:5px;color:#8a97a8;font-size:16px;margin:12px 0 18px;font-weight:600}
+.title{font-size:21px;line-height:1.55;color:#54657c;font-weight:600;padding:0 6px}
+.part{color:#7c8ca3;margin:16px 0 24px;line-height:1.6;font-size:17px}
+.btn{display:block;width:100%;background:linear-gradient(90deg,#2563eb,#5aa7f5);color:#fff;border:0;border-radius:999px;padding:18px;font-size:24px;font-weight:700;cursor:pointer;box-shadow:0 14px 32px rgba(37,99,235,.32);transition:transform .15s;font-family:inherit}
 .btn:active{transform:scale(.97)}
-.note{color:#8a97a8;margin:16px 0;line-height:1.6}
-.faces{display:flex;justify-content:center;align-items:flex-end;margin-top:26px}
-.face{border-radius:50%;cursor:pointer;animation:bob 3s ease-in-out infinite;position:relative;flex:none;will-change:transform;transform:translateZ(0)}
-.face.blue{width:190px;height:190px;background:#6ebeeB;margin-right:-45px;animation-delay:.4s}
-.face.yellow{width:240px;height:240px;background:#fad26e;z-index:2}
-.face.pink{width:190px;height:190px;background:#f596be;margin-left:-45px;animation-delay:.8s}
-.eye{position:absolute;width:13%;height:16%;background:#28283a;border-radius:50%;top:36%}
-.mouth{position:absolute;left:32%;top:52%;width:36%;height:22%;border-bottom:7px solid #28283a;border-radius:50%}
-@keyframes bob{0%,100%{transform:translateY(14px)}50%{transform:translateY(-6px)}}
-.footer{position:sticky;bottom:12px;margin:10px auto 14px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);border-radius:999px;padding:10px 16px;font-size:13px;color:#5a6e87;max-width:520px;text-align:center;z-index:3}
+.links{display:flex;justify-content:space-between;gap:10px;padding:0 8px;margin:20px 0 4px;font-size:18px;color:#7c8ca3;font-weight:600}
+.links span{cursor:pointer}
+.note{color:#8a97a8;margin:14px 0 4px;line-height:1.65;font-size:17px}
+.tap{color:#46566b;font-size:21px;font-weight:700;margin:16px 0 0}
+.faces{display:flex;justify-content:center;align-items:flex-end;margin:18px -22px 0;height:230px;overflow:hidden}
+.face{border-radius:50%;cursor:pointer;animation:bob 3.2s ease-in-out infinite;position:relative;flex:none;will-change:transform}
+.face.blue{width:230px;height:230px;background:#79c4ec;margin-right:-70px;transform:translateY(70px);animation-delay:.4s}
+.face.yellow{width:300px;height:300px;background:#f9d976;z-index:2;transform:translateY(85px)}
+.face.pink{width:230px;height:230px;background:#f7a8c9;margin-left:-70px;transform:translateY(70px);animation-delay:.8s}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.face svg{position:absolute;left:50%;top:16%;transform:translateX(-50%);width:58%}
+.footer{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(480px,92vw);background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-radius:999px;padding:10px 16px;font-size:15px;color:#7c8ca3;text-align:center;z-index:5;box-shadow:0 8px 28px rgba(90,130,180,.18);line-height:1.45;font-weight:600}
 .footer a{color:#2563eb}
-.q{display:none;text-align:left;animation:slide .35s ease}
+.q{display:none;text-align:left;animation:slide .35s cubic-bezier(.2,.9,.3,1);padding-bottom:110px}
 .q.active{display:block}
-@keyframes slide{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
-.progress{height:10px;background:#dcebf7;border-radius:99px;margin:18px 0;overflow:hidden}
-.bar{height:100%;background:linear-gradient(90deg,#2563eb,#5aa7f5);border-radius:99px;transition:width .4s}
-.q h2{font-size:23px;line-height:1.4;margin-bottom:6px;color:#3d4a5c}
-.q .hint{color:#8a97a8;margin-bottom:16px}
-.opt{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #e2eef8;border-radius:20px;padding:14px 16px;margin:10px 0;cursor:pointer;font-size:17px;transition:all .15s}
-.opt:active{transform:scale(.98)}
-.opt.sel{border-color:#2563eb;background:#eaf3ff}
-.blob{will-change:transform;transform:translateZ(0);width:52px;height:48px;flex:none;border-radius:46% 54% 52% 48%/55% 48% 52% 45%;position:relative;animation:bob 2.6s ease-in-out infinite}
-.blob i{position:absolute;width:6px;height:8px;background:#28283a;border-radius:50%;top:40%}
-.blob i:first-child{left:32%}.blob i:last-child{right:32%}
-.blob b{position:absolute;left:36%;top:56%;width:28%;height:18%;border-bottom:3px solid #28283a;border-radius:50%}
-textarea{width:100%;border:2px solid #e2eef8;border-radius:18px;padding:14px;font-size:16px;min-height:90px}
-.nav{display:flex;gap:12px;margin:20px 0}
+@keyframes slide{from{transform:translateX(36px)}to{transform:none}}
+.progress{height:12px;background:#dcebf7;border-radius:99px;margin:22px 0 8px;position:relative}
+.bar{height:100%;background:linear-gradient(90deg,#2563eb,#5aa7f5);border-radius:99px;transition:width .45s cubic-bezier(.2,.9,.3,1)}
+.traveller{position:absolute;top:-18px;width:46px;height:42px;border-radius:46% 54% 52% 48%/55% 48% 52% 45%;background:#f9d976;transition:left .45s cubic-bezier(.2,.9,.3,1);animation:bob 1.6s ease-in-out infinite}
+.traveller i{position:absolute;width:5px;height:7px;background:#28283a;border-radius:50%;top:40%}
+.traveller i:first-child{left:32%}.traveller i:last-child{right:32%}
+.dots{display:flex;justify-content:space-between;gap:4px;margin:10px 0 4px}
+.dots span{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.75);color:#8a97a8;font-size:17px;line-height:38px;text-align:center;transition:all .3s;font-weight:700}
+.dots span.on{background:#3b82f6;color:#fff;transform:scale(1.12);box-shadow:0 0 0 5px rgba(59,130,246,.25)}.dots span.done{color:#2563eb}
+.q h2{font-size:34px;font-weight:400;line-height:1.35;margin:14px 0 4px;color:#3d4a5c;font-weight:800}
+.q .hint{color:#8a97a8;margin-bottom:20px;font-size:16px;font-weight:600}
+.feedback{min-height:28px;color:#2563eb;font-weight:700;font-size:17px;margin-top:14px}
+.scale{display:flex;justify-content:center;gap:6px;flex-wrap:nowrap}
+.faceopt{flex:1;max-width:96px;cursor:pointer;text-align:center;transition:transform .15s}
+.faceopt:active{transform:scale(.93)}
+.faceopt.sel .blob{outline:4px solid #2563eb;transform:scale(1.1)}
+.blob{display:block;width:100%;aspect-ratio:1/1.05;border-radius:46% 54% 52% 48%/58% 50% 50% 42%;position:relative;animation:bob 2.8s ease-in-out infinite;will-change:transform;margin:0 auto}
+.blob svg{position:absolute;left:50%;top:22%;transform:translateX(-50%);width:62%}
+.faceopt .lab{font-size:14px;color:#7c8ca3;font-weight:700;margin-top:8px;line-height:1.25}
+.faceopt .val{font-size:15px;color:#3d4a5c;font-weight:800;line-height:1.25}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.opt{position:relative;background:rgba(255,255,255,.92);border:2px solid #e6f0f8;border-radius:26px;padding:18px 6px 14px;box-shadow:0 6px 18px rgba(90,130,180,.08);cursor:pointer;font-size:17px;font-weight:700;color:#3d4a5c;transition:all .15s;text-align:center}
+.opt:active{transform:scale(.96)}
+.opt.sel{border-color:#5aa7f5;background:#dceeff;transform:scale(1.02)}.opt .check{display:none;position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:#2563eb;color:#fff;font-size:18px;line-height:30px;z-index:2}.opt.sel .check{display:block}.opt .sub2{display:block;color:#7c8ca3;font-size:15px;font-weight:400;margin-top:2px;line-height:1.3}
+.opt .blob{width:68px;height:64px;overflow:visible;margin-bottom:10px}
+textarea{width:100%;border:2px solid #e2eef8;border-radius:20px;padding:16px;font-size:17px;min-height:100px;font-family:inherit}
+.nav{display:flex;gap:12px;margin:22px 0}
 .nav .back{flex:0 0 110px;background:#eaf3ff;color:#2563eb;box-shadow:none}
-.msg{background:#fff7e6;border:2px solid #f5d48a;border-radius:18px;padding:16px;margin:16px 0;line-height:1.6;display:none}
-.done{display:none;text-align:center;padding:40px 0}
-.done .big{font-size:80px;animation:bob 2s ease-in-out infinite}
+.msg{background:#fff7e6;border:2px solid #f5d48a;border-radius:18px;padding:16px;margin:16px 0;line-height:1.6;display:none;font-weight:600}
+.done{display:none;text-align:center;padding:30px 0 130px}
+.done .blob{width:150px;height:140px;background:#f9d976}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.confetti span{position:absolute;top:-40px;border-radius:46% 54% 52% 48%/58% 50% 50% 42%;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(300deg);opacity:.2}}
+.qrbox{display:none;background:#fff;border:2px solid #e2eef8;border-radius:24px;padding:20px;margin:16px 0}
+.qrbox img{width:200px;height:200px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:480px){h1{font-size:58px}.face.yellow{width:200px;height:200px}.face.blue,.face.pink{width:155px;height:155px}}
+@media(max-width:480px){h1{font-size:70px}.face.yellow{width:260px;height:260px}.face.blue,.face.pink{width:200px;height:200px}.faces{height:205px}}
 </style></head><body>
 <div class="wrap">
-<div class="credit">✦ designed + built by mashhood ali ✦</div>
+<div class="credit" id="credit" style="display:none">✦ designed + built by mashhood ali ✦</div>
 <div id="welcome">
 <div class="pill">STUDENT SURVEY · 10 QUESTIONS</div>
 <h1>Hello!</h1><div class="sub">HOW HARD IS C++ FOR YOU?</div>
 <div class="title">Common Difficulties in Learning C++ Programming Among First-Year BSSE Students at Private University</div>
 <div class="part">Part 1: difficulties you face · Part 2: support you need</div>
-<button class="btn" onclick="start()">Start survey</button>
-<div class="note">Anonymous · about 2 minutes · no right or wrong answers<br>Tap a face to start</div>
+<button class="btn" id="startBtn" onclick="start()">Start survey</button>
+<div class="links"><span onclick="startOver()">Start over</span><span onclick="toggleQR()">Show QR code</span><span onclick="showCount()">Responses (owner)</span></div>
+<div class="qrbox" id="qrbox"><img alt="QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://mashhood2019.github.io/auditdeck/cpp-survey/"><div class="note" id="countNote">Scan to open this form</div></div>
+<div class="note">Anonymous · about 2 minutes · no right or wrong answers</div>
+<div class="tap">Tap a face to start</div>
 <div class="faces">
-<div class="face blue" onclick="start()"><span class="eye" style="left:30%"></span><span class="eye" style="right:30%"></span><span class="mouth"></span></div>
-<div class="face yellow" onclick="start()"><span class="eye" style="left:30%"></span><span class="eye" style="right:30%"></span><span class="mouth"></span></div>
-<div class="face pink" onclick="start()"><span class="eye" style="left:30%"></span><span class="eye" style="right:30%"></span><span class="mouth"></span></div>
+<div class="face blue" onclick="start()"><svg viewBox="0 0 100 60"><path d="M8 22 L34 30" stroke="#28283a" stroke-width="7" stroke-linecap="round"/><circle cx="24" cy="44" r="6" fill="#28283a"/><circle cx="72" cy="38" r="6" fill="#28283a"/></svg></div>
+<div class="face yellow" onclick="start()"><svg viewBox="0 0 100 60"><path d="M12 34 Q24 16 36 34" fill="none" stroke="#28283a" stroke-width="7" stroke-linecap="round"/><path d="M64 34 Q76 16 88 34" fill="none" stroke="#28283a" stroke-width="7" stroke-linecap="round"/><path d="M36 46 Q50 60 64 46" fill="none" stroke="#28283a" stroke-width="7" stroke-linecap="round"/></svg></div>
+<div class="face pink" onclick="start()"><svg viewBox="0 0 100 60"><circle cx="30" cy="34" r="6" fill="#28283a"/><ellipse cx="58" cy="46" rx="11" ry="7" fill="#fff" opacity=".65"/></svg></div>
 </div></div>
 <div id="survey" style="display:none">
-<div class="progress"><div class="bar" id="bar" style="width:10%"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:18px;color:#54657c;margin-top:14px"><span id="qcount">Question 1 of 10</span><span id="qpct" style="color:#2563eb;font-weight:700">10%</span></div><div class="progress"><div class="bar" id="bar" style="width:10%"></div><div class="traveller" id="trav" style="left:4%"><svg viewBox="0 0 100 60" style="position:absolute;left:18%;top:22%;width:64%"><path d="M8 18 L32 32 L8 46 M92 18 L68 32 L92 46" fill="none" stroke="#28283a" stroke-width="9" stroke-linecap="round"/><path d="M40 50 L60 50" stroke="#28283a" stroke-width="8" stroke-linecap="round"/></svg></div></div>
+<div class="dots" id="dots"></div>
 <div id="qs"></div>
+<div class="feedback" id="feedback"></div>
 <div class="msg" id="msg"></div>
 <div class="nav"><button class="btn back" id="backBtn" onclick="move(-1)">Back</button>
 <button class="btn" id="nextBtn" onclick="move(1)">Next</button></div>
 </div>
-<div class="done" id="done"><div class="big">🎉</div><h2 style="font-size:30px;margin:14px 0">Thank you!</h2>
-<p class="note" id="doneMsg">Your response has been saved.</p></div>
+<div class="done" id="done"><div class="blob"><svg viewBox="0 0 100 60"><path d="M12 34 Q24 16 36 34" fill="none" stroke="#28283a" stroke-width="7" stroke-linecap="round"/><path d="M64 34 Q76 16 88 34" fill="none" stroke="#28283a" stroke-width="7" stroke-linecap="round"/><path d="M36 46 Q50 60 64 46" fill="none" stroke="#28283a" stroke-width="7" stroke-linecap="round"/></svg></div><h2 style="font-size:34px;margin:16px 0;color:#3d4a5c">Thank you!</h2>
+<p class="note">Your response has been saved.</p></div>
 </div>
-<div class="footer">✦ designed + built by mashhood ali · <a href="https://github.com/MASHHOOD2019">github.com/MASHHOOD2019</a> ✦</div>
+<div class="footer">✦ designed + built by mashhood ali ✦<br><a href="https://github.com/MASHHOOD2019">github.com/MASHHOOD2019</a> ✦</div>
 <script>
-const ENDPOINT = "https://script.google.com/macros/s/AKfycbz_g4K-IbpLNkKSUqe2drN5B7SEu_ZL40k2nQ7p_PIrfnPntYeRisXcoHChnsRac6li/exec";
-const COLORS=["#a8e6cf","#ffd3b6","#a8d8f5","#f5c6e0","#ffe29a","#c3b2f7","#ffb3b3","#b8f0e8"];
+const ENDPOINT="https://script.google.com/macros/s/AKfycbz_g4K-IbpLNkKSUqe2drN5B7SEu_ZL40k2nQ7p_PIrfnPntYeRisXcoHChnsRac6li/exec";
+const EXPR={
+happy:'<path d="M12 34 Q24 16 36 34" fill="none" stroke="#28283a" stroke-width="7" stroke-linecap="round"/><path d="M64 34 Q76 16 88 34" fill="none" stroke="#28283a" stroke-width="7" stroke-linecap="round"/><path d="M36 46 Q50 60 64 46" fill="none" stroke="#28283a" stroke-width="7" stroke-linecap="round"/>',
+flutter:'<path d="M12 30 Q24 14 36 30" fill="none" stroke="#28283a" stroke-width="7" stroke-linecap="round"/><path d="M64 30 Q76 14 88 30" fill="none" stroke="#28283a" stroke-width="7" stroke-linecap="round"/><ellipse cx="50" cy="48" rx="8" ry="6" fill="#28283a"/>',
+pleasure:'<circle cx="26" cy="30" r="6" fill="#28283a"/><circle cx="74" cy="30" r="6" fill="#28283a"/><path d="M34 44 Q50 60 66 44" fill="none" stroke="#28283a" stroke-width="7" stroke-linecap="round"/>',
+peaceful:'<path d="M14 30 Q26 40 38 30" fill="none" stroke="#28283a" stroke-width="7" stroke-linecap="round"/><path d="M62 30 Q74 40 86 30" fill="none" stroke="#28283a" stroke-width="7" stroke-linecap="round"/><path d="M40 48 Q50 54 60 48" fill="none" stroke="#28283a" stroke-width="6" stroke-linecap="round"/>',
+normal:'<circle cx="26" cy="30" r="6" fill="#28283a"/><circle cx="74" cy="30" r="6" fill="#28283a"/><path d="M38 50 L62 50" stroke="#28283a" stroke-width="7" stroke-linecap="round"/>',
+tired:'<path d="M14 32 L38 32" stroke="#28283a" stroke-width="7" stroke-linecap="round"/><path d="M62 32 L86 32" stroke="#28283a" stroke-width="7" stroke-linecap="round"/><ellipse cx="50" cy="50" rx="7" ry="9" fill="#28283a"/>',
+sad:'<circle cx="26" cy="28" r="6" fill="#28283a"/><circle cx="74" cy="28" r="6" fill="#28283a"/><path d="M36 56 Q50 42 64 56" fill="none" stroke="#28283a" stroke-width="7" stroke-linecap="round"/>',
+stress:'<path d="M12 20 L36 32 M36 20 L12 32" stroke="#28283a" stroke-width="7" stroke-linecap="round"/><path d="M64 20 L88 32 M88 20 L64 32" stroke="#28283a" stroke-width="7" stroke-linecap="round"/><path d="M34 52 Q42 44 50 52 Q58 60 66 52" fill="none" stroke="#28283a" stroke-width="6" stroke-linecap="round"/>',
+ring:'<circle cx="26" cy="30" r="8" fill="none" stroke="#28283a" stroke-width="5"/><circle cx="74" cy="30" r="8" fill="none" stroke="#28283a" stroke-width="5"/><path d="M38 50 L62 50" stroke="#28283a" stroke-width="7" stroke-linecap="round"/>',
+squeeze:'<path d="M8 16 L34 32 L8 48 M92 16 L66 32 L92 48" fill="none" stroke="#28283a" stroke-width="8" stroke-linecap="round"/><path d="M40 52 L60 52" stroke="#28283a" stroke-width="7" stroke-linecap="round"/>',
+squeezehappy:'<path d="M8 16 L34 32 L8 48 M92 16 L66 32 L92 48" fill="none" stroke="#28283a" stroke-width="8" stroke-linecap="round"/><path d="M38 48 Q50 60 62 48" fill="none" stroke="#28283a" stroke-width="7" stroke-linecap="round"/>',
+angryflat:'<path d="M12 20 L38 34 M88 20 L62 34" stroke="#28283a" stroke-width="8" stroke-linecap="round"/><path d="M38 52 L62 52" stroke="#28283a" stroke-width="7" stroke-linecap="round"/>',
+angry:'<path d="M12 18 L38 34 M88 18 L62 34" stroke="#28283a" stroke-width="8" stroke-linecap="round"/><path d="M36 56 Q50 42 64 56" fill="none" stroke="#28283a" stroke-width="7" stroke-linecap="round"/>',
+surprised:'<circle cx="26" cy="28" r="7" fill="#28283a"/><circle cx="74" cy="28" r="7" fill="#28283a"/><ellipse cx="50" cy="50" rx="9" ry="11" fill="#28283a"/>'};
+function blob(color,expr,delay,shape){let st=`background:${color};animation-delay:${delay}s`;
+ if(shape==='oval')st+=';border-radius:50%;width:62px';
+ if(shape==='circle')st+=';border-radius:50%';
+ if(shape==='wide')st+=';border-radius:50%;height:56px;margin-top:8px';
+ if(shape==='heart')st+=';background:transparent';
+ if(shape==='flame')st+=';border-radius:46% 54% 40% 40%/70% 70% 30% 30%';
+ if(shape==='cloud')st+=';border-radius:48% 52% 44% 44%/62% 62% 38% 38%';
+ const heart=shape==='heart'?`<svg viewBox="0 0 100 90" style="position:absolute;left:0;top:0;transform:none;width:100%;height:100%"><path d="M50 84 C18 60 6 42 6 27 C6 12 18 4 30 4 C40 4 47 10 50 17 C53 10 60 4 70 4 C82 4 94 12 94 27 C94 42 82 60 50 84Z" fill="${color}"/></svg>`:'';
+ return `<span class="blob" style="${st}">${heart}<svg viewBox="0 0 100 60">${EXPR[expr]||EXPR.pleasure}</svg></span>`}
+const PALETTE=[["#a8e6cf","happy"],["#ffd3b6","pleasure"],["#a8d8f5","peaceful"],["#f5c6e0","flutter"],["#ffe29a","surprised"],["#c3b2f7","normal"],["#ffb3b3","tired"],["#b8f0e8","happy"]];
 const QS=[
-{q:"How hard is C++ for you?",hint:"Part 1 · difficulties",type:"one",opts:["Very easy","Easy","Normal","Hard","Very hard"]},
-{q:"Which topics are hard for you?",hint:"Pick all that apply",type:"many",opts:["Syntax","Variables","Conditions","Loops","Arrays","Functions","Pointers","Error messages"]},
-{q:"Which topic is the hardest?",hint:"Pick one",type:"one",opts:["Syntax","Variables","Conditions","Loops","Arrays","Functions","Pointers","Error messages"]},
+{q:"How hard is C++ for you?",hint:"Part 1 · difficulties",type:"scale",opts:[["Very easy","flutter","#f5c6e0"],["Easy","pleasure","#ffe29a"],["Normal","normal","#a8d8f5"],["Hard","sad","#c3b2f7"],["Very hard","stress","#ffb3b3"]]},
+{q:"Which topics are hard for you?",hint:"Tap all the hard topics. You can tap more than one.",type:"many",opts:[["Syntax","; { } spelling","#cfe8e2","normal","oval"],["Variables","int, float, char","#e3c8f5","ring","blob"],["Conditions","if / else","#fbd9b8","surprised","cloud"],["Loops","for, while","#f9d976","squeeze","circle"],["Arrays","many values","#dde5da","angryflat","wide"],["Functions","small parts","#f7c3c3","squeezehappy","heart"],["Pointers","basic only","#c3aef0","ring","circle"],["Error messages","red errors","#f27d8c","angry","flame"],["Lab practice","in the lab","#f7a8c9","happy","circle"]]},
+{q:"Which topic is the hardest?",hint:"Tap the one hardest topic.",type:"one",opts:[["Syntax","; { } spelling","#cfe8e2","normal","oval"],["Variables","int, float, char","#e3c8f5","ring","blob"],["Conditions","if / else","#fbd9b8","surprised","cloud"],["Loops","for, while","#f9d976","squeeze","circle"],["Arrays","many values","#dde5da","angryflat","wide"],["Functions","small parts","#f7c3c3","squeezehappy","heart"],["Pointers","basic only","#c3aef0","ring","circle"],["Error messages","red errors","#f27d8c","angry","flame"],["Lab practice","in the lab","#f7a8c9","happy","circle"]]},
 {q:"Why is C++ hard for you?",hint:"Pick all that apply",type:"many",opts:["New subject for me","Fast class speed","Less lab practice","Hard error messages","Weak maths / logic","Less help when stuck"]},
 {q:"Did you learn programming before BSSE?",hint:"Pick one",type:"one",opts:["Yes","No"]},
-{q:"How much support do you need in C++?",hint:"Part 2 · support",type:"one",opts:["No help","Little help","Normal help","Much help","Very much help"]},
+{q:"How much support do you need in C++?",hint:"Part 2 · support",type:"scale",opts:[["No help","peaceful","#a8e6cf"],["Little help","pleasure","#ffe29a"],["Normal help","normal","#a8d8f5"],["Much help","tired","#ffd3b6"],["Very much help","stress","#ffb3b3"]]},
 {q:"What support do you need?",hint:"Pick all that apply",type:"many",opts:["More lab practice","Slow class speed","Easy notes","Extra classes","Help with errors","Practice questions"]},
 {q:"Which support will help you most?",hint:"Pick one",type:"one",opts:["More lab practice","Slow class speed","Easy notes","Extra classes","Help with errors","Practice questions"]},
 {q:"How do you like to learn?",hint:"Pick all that apply",type:"many",opts:["Teacher in class","Lab practice","Videos","Notes","Friends / group study","Self practice"]},
 {q:"Anything else you want to say? (optional)",hint:"Write in simple words, or skip",type:"text",opts:[]}
 ];
-let cur=0; const ans=QS.map(()=>[]);
+let cur=0;const ans=QS.map(()=>[]);
 const qsEl=document.getElementById('qs');
 QS.forEach((item,i)=>{
- const d=document.createElement('div'); d.className='q'+(i==0?' active':'');
- let h=`<h2>${i+1}. ${item.q}</h2><div class="hint">${item.hint}</div>`;
- if(item.type==='text') h+=`<textarea id="txt" placeholder="Your words..."></textarea>`;
- else item.opts.forEach((o,j)=>{h+=`<div class="opt" data-q="${i}" data-v="${o}" onclick="pick(this,${i},'${item.type}')"><span class="blob" style="background:${COLORS[j%8]};animation-delay:${j*.2}s"><i></i><b></b><i></i></span>${o}</div>`});
- d.innerHTML=h; qsEl.appendChild(d);
+ const d=document.createElement('div');d.className='q'+(i==0?' active':'');
+ let h=`<div style="color:#2563eb;font-size:19px;margin-top:16px">${i<5?'Part 1 · Difficulties you face':'Part 2 · Support you need'}</div><h2>${item.q}</h2><div class="hint">${item.hint}</div>`;
+ if(item.type==='text')h+=`<textarea id="txt" placeholder="Your words..."></textarea>`;
+ else if(item.type==='scale'){h+='<div class="scale">';item.opts.forEach((o,j)=>{h+=`<div class="faceopt" data-q="${i}" data-v="${o[0]}" onclick="pick(this,${i},'one')">${blob(o[2],o[1],j*.25)}<div class="lab">${o[1]}</div><div class="val">${o[0]}</div></div>`});h+='</div>'}
+ else{h+='<div class="grid">';item.opts.forEach((o,j)=>{const a=Array.isArray(o);const p=PALETTE[j%8];
+  h+=`<div class="opt" data-q="${i}" data-v="${a?o[0]:o}" onclick="pick(this,${i},'${item.type}')"><span class="check">✓</span>${a?blob(o[2],o[3],j*.2,o[4]):blob(p[0],p[1],j*.2)}${a?o[0]:o}${a?`<span class="sub2">${o[1]}</span>`:''}</div>`});h+='</div>'}
+ d.innerHTML=h;qsEl.appendChild(d);
 });
+const dots=document.getElementById('dots');for(let i=0;i<10;i++)dots.innerHTML+='<span>'+(i+1)+'</span>';
 function pick(el,i,type){
  const v=el.dataset.v;
- if(type==='one'){ans[i]=[v];document.querySelectorAll(`.opt[data-q="${i}"]`).forEach(e=>e.classList.remove('sel'));el.classList.add('sel');setTimeout(()=>move(1),350);}
+ if(type==='one'){ans[i]=[v];document.querySelectorAll(`[data-q="${i}"]`).forEach(e=>e.classList.remove('sel'));el.classList.add('sel');
+  document.getElementById('feedback').textContent='Got it. Many students feel the same.';
+  setTimeout(()=>{document.getElementById('feedback').textContent='';move(1)},650);}
  else{const k=ans[i].indexOf(v);if(k>=0){ans[i].splice(k,1);el.classList.remove('sel')}else{ans[i].push(v);el.classList.add('sel')}}
 }
-function start(){document.getElementById('welcome').style.display='none';document.getElementById('survey').style.display='block';window.scrollTo(0,0)}
+function start(){document.getElementById('credit').style.display='block';document.getElementById('welcome').style.display='none';document.getElementById('survey').style.display='block';window.scrollTo(0,0)}
+function startOver(){localStorage.removeItem('cpp-progress');location.reload()}
+function toggleQR(){const b=document.getElementById('qrbox');b.style.display=b.style.display==='block'?'none':'block'}
+async function showCount(){toggleQR();const n=document.getElementById('countNote');n.textContent='Loading count...';
+ try{const j=await(await fetch(ENDPOINT)).json();n.textContent=j.count+' responses saved · Target: 50 forms'}catch(e){n.textContent='Count could not load right now'}}
 function show(){document.querySelectorAll('.q').forEach((e,i)=>e.classList.toggle('active',i===cur));
  document.getElementById('bar').style.width=((cur+1)*10)+'%';
+ document.getElementById('trav').style.left='calc('+((cur+1)*10)+'% - 20px)';
+ document.querySelectorAll('.dots span').forEach((e,i)=>{e.classList.toggle('on',i===cur);e.classList.toggle('done',i<cur);e.textContent=i<cur?'✓':(i+1)});
+ document.getElementById('qcount').textContent='Question '+(cur+1)+' of 10';
+ document.getElementById('qpct').textContent=((cur+1)*10)+'%';
  document.getElementById('backBtn').style.visibility=cur===0?'hidden':'visible';
  document.getElementById('nextBtn').textContent=cur===9?'Submit':'Next';window.scrollTo(0,0)}
 function move(d){
@@ -112,29 +176,28 @@ function move(d){
  if(d>0&&cur===9){submit();return}
  cur=Math.max(0,Math.min(9,cur+d));show();
 }
+let sending=false;
 async function submit(){
- const txt=document.getElementById('txt'); ans[9]=txt&&txt.value.trim()?[txt.value.trim()]:[];
- const row=[new Date().toISOString(),...ans.map(a=>a.join(', '))];
- const btn=document.getElementById('nextBtn'); btn.disabled=true; btn.textContent='Saving...';
- if(!ENDPOINT){
-   localStorage.setItem('cpp-survey-pending',JSON.stringify(row));
-   const m=document.getElementById('msg');m.style.display='block';
-   m.innerHTML='Setup pending: Google Sheet connection is not live yet, so your answers are saved on this phone only. Please tell the survey owner.';
-   btn.disabled=false;btn.textContent='Submit';return;
- }
+ if(sending)return;sending=true;
+ const txt=document.getElementById('txt');ans[9]=txt&&txt.value.trim()?[txt.value.trim()]:[];
+ const btn=document.getElementById('nextBtn');btn.disabled=true;btn.textContent='Saving...';
  try{
-   const payload={row}; ans.forEach((a,i)=>payload['q'+(i+1)]=a.join(', '));
-   const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
-   const j=await r.json();
-   if(!j.ok) throw new Error(j.error||'save failed');
-   document.getElementById('survey').style.display='none';
-   document.getElementById('done').style.display='block';
+  const payload={};ans.forEach((a,i)=>payload['q'+(i+1)]=a.join(', '));
+  const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'save failed');
+  document.getElementById('survey').style.display='none';document.getElementById('done').style.display='block';confetti();
  }catch(e){
-   localStorage.setItem('cpp-survey-pending',JSON.stringify(row));
-   const m=document.getElementById('msg');m.style.display='block';
-   m.innerHTML='Could not save right now. Your answers are saved on this phone. Please try again.';
-   btn.disabled=false;btn.textContent='Submit';
+  const m=document.getElementById('msg');m.style.display='block';
+  m.innerHTML='Could not save right now. Please try again.';
+  btn.disabled=false;btn.textContent='Submit';sending=false;
  }
 }
+function confetti(){const c=document.createElement('div');c.className='confetti';
+ const cols=['#a8e6cf','#ffd3b6','#a8d8f5','#f5c6e0','#ffe29a','#c3b2f7'];
+ for(let i=0;i<36;i++){const s=document.createElement('span');const sz=14+Math.random()*22;
+  s.style.cssText=`left:${Math.random()*100}%;width:${sz}px;height:${sz}px;background:${cols[i%6]};animation-delay:${Math.random()*.7}s`;c.appendChild(s)}
+ document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}
+try{const saved=JSON.parse(localStorage.getItem('cpp-progress')||'null');
+ if(saved&&saved.ans&&saved.ans.some(a=>a.length)){document.getElementById('startBtn').textContent='Continue survey'}}catch(e){}
 show();
 </script></body></html>
