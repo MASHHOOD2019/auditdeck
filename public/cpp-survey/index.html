@@ -20,16 +20,18 @@ h1{font-size:84px;color:#5b5f6b;font-weight:800;line-height:1.05;letter-spacing:
 .links span{cursor:pointer}
 .note{color:#8a97a8;margin:14px 0 4px;line-height:1.65;font-size:17px}
 .tap{color:#46566b;font-size:21px;font-weight:700;margin:16px 0 0}
-.faces{display:flex;justify-content:center;align-items:flex-end;margin:18px -22px 0;height:230px;overflow:hidden}
+#welcome{padding-bottom:118px}
+.faces{display:flex;justify-content:center;align-items:flex-end;margin:18px -22px 0;height:262px;overflow:visible}
 .face{border-radius:50%;cursor:pointer;animation:bob 3.2s ease-in-out infinite;position:relative;flex:none;will-change:transform}
-.face.blue{width:230px;height:230px;background:#79c4ec;margin-right:-70px;transform:translateY(70px);animation-delay:.4s}
-.face.yellow{width:300px;height:300px;background:#f9d976;z-index:2;transform:translateY(85px)}
-.face.pink{width:230px;height:230px;background:#f7a8c9;margin-left:-70px;transform:translateY(70px);animation-delay:.8s}
+.face.blue{width:200px;height:200px;background:#79c4ec;margin-right:-58px;animation-delay:.4s}
+.face.yellow{width:260px;height:260px;background:#f9d976;z-index:2}
+.face.pink{width:200px;height:200px;background:#f7a8c9;margin-left:-58px;animation-delay:.8s}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
 .face svg{position:absolute;left:50%;top:16%;transform:translateX(-50%);width:58%}
 .footer{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(480px,92vw);background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-radius:999px;padding:10px 16px;font-size:15px;color:#7c8ca3;text-align:center;z-index:5;box-shadow:0 8px 28px rgba(90,130,180,.18);line-height:1.45;font-weight:600}
 .footer a{color:#2563eb}
-.q{display:none;text-align:left;animation:slide .35s cubic-bezier(.2,.9,.3,1);padding-bottom:110px}
+.q{display:none;text-align:left;animation:slide .35s cubic-bezier(.2,.9,.3,1);padding-bottom:10px}
+#survey{padding-bottom:160px}
 .q.active{display:block}
 @keyframes slide{from{transform:translateX(36px)}to{transform:none}}
 .progress{height:12px;background:#dcebf7;border-radius:99px;margin:22px 0 8px;position:relative}
@@ -68,7 +70,7 @@ textarea{width:100%;border:2px solid #e2eef8;border-radius:20px;padding:16px;fon
 .qrbox{display:none;background:#fff;border:2px solid #e2eef8;border-radius:24px;padding:20px;margin:16px 0}
 .qrbox img{width:200px;height:200px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:480px){h1{font-size:70px}.face.yellow{width:260px;height:260px}.face.blue,.face.pink{width:200px;height:200px}.faces{height:205px}}
+@media(max-width:480px){h1{font-size:70px}.face.yellow{width:218px;height:218px}.face.blue,.face.pink{width:168px;height:168px;margin-right:-48px}.face.pink{margin-right:0;margin-left:-48px}.faces{height:220px}}
 </style></head><body>
 <div class="wrap">
 <div class="credit" id="credit" style="display:none">✦ designed + built by mashhood ali ✦</div>
